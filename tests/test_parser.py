@@ -1,8 +1,8 @@
 import pytest
 import tempfile
 from pathlib import Path
-from cc_waste_report import parser
-from cc_waste_report.parser import iter_events
+from cc_claudit import parser
+from cc_claudit.parser import iter_events
 
 
 def test_parser_handles_sample():

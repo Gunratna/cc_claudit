@@ -1,4 +1,4 @@
-# cc-waste-report
+# cc-claudit
 
 **Find tokens your Claude Code sessions are wasting.**
 
@@ -9,16 +9,16 @@ A read-only CLI that parses `~/.claude/projects/*.jsonl` and flags three kinds o
 ```bash
 pip install -e .                    # install from source
 # or from PyPI once published:
-pip install cc-waste-report
+pip install cc-claudit
 ```
 
 ## Quick start
 
 ```bash
-cc-waste-report --sample            # try it on the bundled synthetic session
-cc-waste-report --last-week         # scan your real sessions from the past week
-cc-waste-report --out report.md     # write to file
-cc-waste-report --since 2026-04-01  # analyze from a specific date
+cc-claudit --sample            # try it on the bundled synthetic session
+cc-claudit --last-week         # scan your real sessions from the past week
+cc-claudit --out report.md     # write to file
+cc-claudit --since 2026-04-01  # analyze from a specific date
 ```
 
 ## Sample output

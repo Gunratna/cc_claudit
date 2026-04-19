@@ -1,4 +1,4 @@
-# cc-waste-report
+# cc-claudit
 
 ## What this tool does
 Read-only analyzer of Claude Code session JSONL files. Parses `~/.claude/projects/*.jsonl` and emits a markdown report of inefficiencies (redundant reads, prompt thrash, tool-call hot paths).
@@ -18,7 +18,7 @@ Read-only analyzer of Claude Code session JSONL files. Parses `~/.claude/project
 
 ## Testing
 - `pytest` must pass before every commit.
-- `cc-waste-report --sample` must always produce a non-empty three-section report.
+- `cc-claudit --sample` must always produce a non-empty three-section report.
 
 ## Schema (confirmed from real ~/.claude/projects/)
 - Event types: `user`, `assistant`, `tool_use` (inlined within assistant messages), `tool_result`

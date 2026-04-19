@@ -1,4 +1,4 @@
-# cc-waste-report — Setup Complete ✓
+# cc-claudit — Setup Complete ✓
 
 ## Project Built Successfully!
 
@@ -10,15 +10,15 @@ Your Claude Code session waste analyzer is ready to use. This project analyzes `
 
 ### Run Sample Demo
 ```bash
-python -m cc_waste_report.cli --sample
+python -m cc_claudit.cli --sample
 ```
 
 ### Analyze Your Real Sessions
 ```bash
-python -m cc_waste_report.cli --last-week              # Last 7 days
-python -m cc_waste_report.cli --last-month             # Last 30 days
-python -m cc_waste_report.cli --top 0                  # All data, unlimited rows
-python -m cc_waste_report.cli --out report.md          # Save to file
+python -m cc_claudit.cli --last-week              # Last 7 days
+python -m cc_claudit.cli --last-month             # Last 30 days
+python -m cc_claudit.cli --top 0                  # All data, unlimited rows
+python -m cc_claudit.cli --out report.md          # Save to file
 ```
 
 ### Run Tests
@@ -54,12 +54,12 @@ waste-report all      → Full analysis to report.md
 Located in `.claude/settings.json`. These are automated tasks that run at key points.
 
 **before-commit** (currently enabled)
-- Runs: `python -m cc_waste_report.cli --last-week --out /tmp/waste-report.md`
+- Runs: `python -m cc_claudit.cli --last-week --out /tmp/waste-report.md`
 - When: Before each git commit
 - Purpose: Flag waste patterns before committing code
 
 **post-session** (disabled by default)
-- Runs: `python -m cc_waste_report.cli --sample`
+- Runs: `python -m cc_claudit.cli --sample`
 - When: After each Claude Code session completes
 - To enable: Set `"enabled": true` in `.claude/settings.json`
 
@@ -120,7 +120,7 @@ pip install -e .
 
 To install globally once published to PyPI:
 ```bash
-pip install cc-waste-report
+pip install cc-claudit
 ```
 
 ---
@@ -171,13 +171,13 @@ Claude Opus 4.7 hackathon week:
 
 ## Troubleshooting
 
-### "python -m cc_waste_report.cli" command not found?
+### "python -m cc_claudit.cli" command not found?
 ```bash
-python -m cc_waste_report.cli --help        # Use this instead of cc-waste-report
+python -m cc_claudit.cli --help        # Use this instead of cc-claudit
 ```
 
 ### Want to customize thresholds?
-Edit `cc_waste_report/analyzer.py` module-level constants:
+Edit `cc_claudit/analyzer.py` module-level constants:
 ```python
 TOKENS_PER_READ = 500                # Adjust estimate per Read call
 THRASH_WINDOW_SECONDS = 120          # Time window for rapid corrections

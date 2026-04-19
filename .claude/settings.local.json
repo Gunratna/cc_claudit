@@ -2,7 +2,7 @@
   "permissions": {
     "allow": [
       "Read(//c/Users/Gunratna/.claude/projects/**)",
-      "Bash(python -m cc_waste_report.cli --sample)"
+      "Bash(python -m cc_claudit.cli --sample)"
     ]
   }
 }

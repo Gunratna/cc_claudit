@@ -1,4 +1,4 @@
-# cc-waste-report — Project Summary
+# cc-claudit — Project Summary
 
 ## Build Complete ✓
 
@@ -7,8 +7,8 @@ A pip-installable Python CLI that analyzes Claude Code session JSONL files and e
 ### Acceptance Criteria (All Met)
 
 - ✅ `pip install -e .` succeeds from a clean venv
-- ✅ `cc-waste-report --help` (or `python -m cc_waste_report.cli --help`) prints usage
-- ✅ `cc-waste-report --sample` exits 0 and outputs markdown with **all three** analysis sections non-empty
+- ✅ `cc-claudit --help` (or `python -m cc_claudit.cli --help`) prints usage
+- ✅ `cc-claudit --sample` exits 0 and outputs markdown with **all three** analysis sections non-empty
 - ✅ `pytest` passes (2/2 tests)
 - ✅ README has actual sample output embedded
 - ✅ CLAUDE.md exists and contains hard rules section
@@ -17,14 +17,14 @@ A pip-installable Python CLI that analyzes Claude Code session JSONL files and e
 ## Project Structure
 
 ```
-cc-waste-report/
+cc-claudit/
 ├── README.md                        # Install, demo, roadmap
 ├── CLAUDE.md                        # Hard rules, conventions, integration
 ├── LICENSE                          # MIT
 ├── PROJECT_SUMMARY.md               # This file
 ├── pyproject.toml                   # Package metadata, entry points
 ├── .gitignore                       # Standard Python
-├── cc_waste_report/
+├── cc_claudit/
 │   ├── __init__.py
 │   ├── parser.py                   # Streaming JSONL event parser
 │   ├── analyzer.py                 # Three heuristic analyzers
@@ -79,14 +79,14 @@ Three pure-function analyzers (no side effects):
 Click-based CLI with 8+ options:
 
 ```bash
-cc-waste-report --sample              # Demo on bundled data
-cc-waste-report --last-week           # Last 7 days
-cc-waste-report --last-month          # Last 30 days
-cc-waste-report --since 2026-04-01    # Custom date range
-cc-waste-report --out report.md       # Write to file
-cc-waste-report --top 20              # Limit rows (0 = all)
-cc-waste-report --tokens-per-read 500 # Override token estimate
-cc-waste-report --project <hash>      # Filter by project
+cc-claudit --sample              # Demo on bundled data
+cc-claudit --last-week           # Last 7 days
+cc-claudit --last-month          # Last 30 days
+cc-claudit --since 2026-04-01    # Custom date range
+cc-claudit --out report.md       # Write to file
+cc-claudit --top 20              # Limit rows (0 = all)
+cc-claudit --tokens-per-read 500 # Override token estimate
+cc-claudit --project <hash>      # Filter by project
 ```
 
 All paths UTC. Stderr summary even when writing to file.
@@ -98,40 +98,40 @@ All paths UTC. Stderr summary even when writing to file.
 **analyze-waste:** Quick analysis
 ```bash
 # Last 7 days
-python -m cc_waste_report.cli --last-week
+python -m cc_claudit.cli --last-week
 
 # All sessions, unlimited rows
-python -m cc_waste_report.cli --top 0
+python -m cc_claudit.cli --top 0
 
 # Demo
-python -m cc_waste_report.cli --sample
+python -m cc_claudit.cli --sample
 
 # Last 30 days
-python -m cc_waste_report.cli --last-month
+python -m cc_claudit.cli --last-month
 ```
 
 **waste-report:** Save to file
 ```bash
 # Save last week
-python -m cc_waste_report.cli --last-week --out report.md
+python -m cc_claudit.cli --last-week --out report.md
 
 # Save last month
-python -m cc_waste_report.cli --last-month --out report.md
+python -m cc_claudit.cli --last-month --out report.md
 
 # Full analysis
-python -m cc_waste_report.cli --top 0 --out report.md
+python -m cc_claudit.cli --top 0 --out report.md
 ```
 
 ### Hooks (in `.claude/settings.json`)
 
 **before-commit:** Run analysis on last week before committing
 ```bash
-python -m cc_waste_report.cli --last-week --out /tmp/waste-report.md
+python -m cc_claudit.cli --last-week --out /tmp/waste-report.md
 ```
 
 **post-session:** (Disabled by default) Could analyze each session
 ```bash
-python -m cc_waste_report.cli --sample --out session-{id}.md
+python -m cc_claudit.cli --sample --out session-{id}.md
 ```
 
 ## Testing

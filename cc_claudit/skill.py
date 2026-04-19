@@ -1,7 +1,7 @@
 """
-Claude Code skill for cc-waste-report analysis.
+Claude Code skill for cc-claudit analysis.
 
-This module provides hooks and utilities for integrating cc-waste-report
+This module provides hooks and utilities for integrating cc-claudit
 with Claude Code workflows.
 """
 
@@ -12,7 +12,7 @@ from .cli import main as cli_main
 def get_skill_definition():
     """Return the skill definition for Claude Code integration."""
     return {
-        "name": "cc-waste-report",
+        "name": "cc-claudit",
         "description": "Analyze Claude Code session waste patterns (redundant reads, prompt thrash, tool hot paths)",
         "version": "0.1.0",
         "commands": [

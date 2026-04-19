@@ -1,4 +1,4 @@
-# cc-waste-report — Build Plan
+# cc-claudit — Build Plan
 
 **Goal:** Ship a pip-installable Python CLI that reads Claude Code session JSONL files from `~/.claude/projects/` and emits a markdown report surfacing three kinds of inefficiency: redundant file reads, prompt thrash, and tool-call hot paths. Open-source under MIT on GitHub.
 
@@ -37,13 +37,13 @@ Read the actual structure. In particular confirm:
 Create this exact layout:
 
 ```
-cc-waste-report/
+cc-claudit/
 ├── README.md
 ├── CLAUDE.md
 ├── LICENSE                 (MIT, current year)
 ├── pyproject.toml
 ├── .gitignore              (standard Python)
-├── cc_waste_report/
+├── cc_claudit/
 │   ├── __init__.py         (exposes __version__ = "0.1.0")
 │   ├── parser.py
 │   ├── analyzer.py
@@ -59,7 +59,7 @@ cc-waste-report/
 
 ```toml
 [project.scripts]
-cc-waste-report = "cc_waste_report.cli:main"
+cc-claudit = "cc_claudit.cli:main"
 ```
 
 Use `hatchling` as the build backend. Runtime dependencies: `click`, `rich`, `tqdm`. Dev dependency: `pytest`.
@@ -220,15 +220,15 @@ Truncate the three tables to top 20 rows each. Add a footer: `_See all data: re-
 Use `click`. Implement:
 
 ```
-cc-waste-report                          # last 7 days, print to stdout
-cc-waste-report --out report.md
-cc-waste-report --since 2026-04-01
-cc-waste-report --last-week
-cc-waste-report --last-month
-cc-waste-report --project <partial-hash>
-cc-waste-report --sample                 # run against samples/synthetic_session.jsonl
-cc-waste-report --tokens-per-read 500
-cc-waste-report --top 20                 # max rows per table (0 = all)
+cc-claudit                          # last 7 days, print to stdout
+cc-claudit --out report.md
+cc-claudit --since 2026-04-01
+cc-claudit --last-week
+cc-claudit --last-month
+cc-claudit --project <partial-hash>
+cc-claudit --sample                 # run against samples/synthetic_session.jsonl
+cc-claudit --tokens-per-read 500
+cc-claudit --top 20                 # max rows per table (0 = all)
 ```
 
 `--sample` is mandatory — it's what makes the README demo reproducible for anyone.
@@ -248,7 +248,7 @@ Hand-write a realistic ~40–60-line session. Must contain:
 - 1 short user message (< 15 words) sent within 60s of an assistant response — triggers thrash
 - A mix of tool_names: Read, Edit, Bash, Grep
 
-Match whatever schema you confirmed in Step 0. `cc-waste-report --sample` must produce a non-empty report with **all three sections populated**.
+Match whatever schema you confirmed in Step 0. `cc-claudit --sample` must produce a non-empty report with **all three sections populated**.
 
 **Commit 6:** "test: synthetic sample session for reproducible demo"
 
@@ -272,7 +272,7 @@ Run `pytest` before next commit.
 Put this in the repo root, verbatim:
 
 ```markdown
-# cc-waste-report
+# cc-claudit
 
 ## What this tool does
 Read-only analyzer of Claude Code session JSONL files. Parses `~/.claude/projects/*.jsonl` and emits a markdown report of inefficiencies (redundant reads, prompt thrash, tool-call hot paths).
@@ -292,7 +292,7 @@ Read-only analyzer of Claude Code session JSONL files. Parses `~/.claude/project
 
 ## Testing
 - `pytest` must pass before every commit.
-- `cc-waste-report --sample` must always produce a non-empty three-section report.
+- `cc-claudit --sample` must always produce a non-empty three-section report.
 
 ## Out of scope (do not add)
 - LLM calls, Anthropic SDK, or any network dependency
@@ -311,7 +311,7 @@ Read-only analyzer of Claude Code session JSONL files. Parses `~/.claude/project
 Structure:
 
 ```markdown
-# cc-waste-report
+# cc-claudit
 
 **Find tokens your Claude Code sessions are wasting.**
 
@@ -319,19 +319,19 @@ A read-only CLI that parses `~/.claude/projects/*.jsonl` and flags three kinds o
 
 ## Install
 
-    pip install cc-waste-report       # once published to PyPI
+    pip install cc-claudit       # once published to PyPI
     # or from source:
-    pip install git+https://github.com/<you>/cc-waste-report
+    pip install git+https://github.com/<you>/cc-claudit
 
 ## Quick start
 
-    cc-waste-report --sample          # try it on the bundled synthetic session
-    cc-waste-report --last-week       # scan your real sessions
-    cc-waste-report --out report.md   # write to file
+    cc-claudit --sample          # try it on the bundled synthetic session
+    cc-claudit --last-week       # scan your real sessions
+    cc-claudit --out report.md   # write to file
 
 ## Sample output
 
-<paste actual markdown output from `cc-waste-report --sample` here, indented or in a fenced block>
+<paste actual markdown output from `cc-claudit --sample` here, indented or in a fenced block>
 
 ## How it works
 
@@ -354,7 +354,7 @@ MIT
 
 ## Step 10 — Record a demo GIF (optional but high-impact)
 
-If time allows, record `cc-waste-report --sample` running end-to-end (use `asciinema` → `agg`, or `vhs`, or any screen-recorder → GIF). Embed at the top of README.md. Commit.
+If time allows, record `cc-claudit --sample` running end-to-end (use `asciinema` → `agg`, or `vhs`, or any screen-recorder → GIF). Embed at the top of README.md. Commit.
 
 **Commit 10:** "docs: add demo GIF to README"
 
@@ -363,8 +363,8 @@ If time allows, record `cc-waste-report --sample` running end-to-end (use `ascii
 ## Acceptance criteria (done = ALL of these true)
 
 - [ ] `pip install -e .` succeeds from a clean venv
-- [ ] `cc-waste-report --help` prints usage
-- [ ] `cc-waste-report --sample` exits 0 and outputs markdown with **all three** analysis sections non-empty
+- [ ] `cc-claudit --help` prints usage
+- [ ] `cc-claudit --sample` exits 0 and outputs markdown with **all three** analysis sections non-empty
 - [ ] `pytest` passes
 - [ ] README has actual sample output embedded (not a placeholder)
 - [ ] CLAUDE.md exists and contains the "Hard rules" section
