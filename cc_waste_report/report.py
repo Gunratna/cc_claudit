@@ -22,7 +22,7 @@ def render_markdown(redundant: dict, thrash: dict, hot_paths: dict, meta: dict) 
     lines = [
         "# Claude Code Waste Report",
         "",
-        f"_Generated {generated_at} · {n_sessions} sessions · {date_from} → {date_to}_",
+        f"_Generated {generated_at} · {n_sessions} sessions · {date_from} to {date_to}_",
         "",
         "## Summary",
         "",
@@ -110,7 +110,7 @@ def render_markdown(redundant: dict, thrash: dict, hot_paths: dict, meta: dict) 
 
     lines.append("")
     lines.append(
-        "_See all data: re-run with `--out full.md --top 0` to view all rows without limit._"
+        "_See all data: re-run with --out full.md --top 0 to view all rows without limit._"
     )
 
     return "\n".join(lines)

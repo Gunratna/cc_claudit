@@ -26,40 +26,40 @@ cc-waste-report --since 2026-04-01  # analyze from a specific date
 ```markdown
 # Claude Code Waste Report
 
-_Generated 2026-04-20 12:34 UTC · 1 sessions · sample → sample_
+_Generated 2026-04-19 20:55 UTC · 1 sessions · sample to sample_
 
 ## Summary
 
 - **500** tokens likely wasted on redundant reads
 - **1** prompt-thrash moments across **1** sessions
-- Top tool: **Read** (33.3% of tool calls)
+- Top tool: **Read** (40.0% of tool calls)
 
 ## Redundant Reads
 
 | File | Session | Times Read | Est. Tokens Wasted |
 |---|---|---|---|
-| `/tmp/schema.sql` | sample-001 | 2 | 500 |
+| `/tmp/schema.sql` | sample-0 | 2 | 500 |
 
 ## Prompt Thrash (top 10 sessions)
 
 | Session | Thrash Count | Example |
 |---|---|---|
-| sample-001 | 1 | read that file again |
+| sample-0 | 1 | read that file again |
 
 ## Tool Hot Paths
 
 | Tool | Calls | % |
 |---|---|---|
-| Read | 2 | 33.3% |
-| Grep | 1 | 16.7% |
-| Bash | 1 | 16.7% |
-| Edit | 1 | 16.7% |
+| Read | 2 | 40.0% |
+| Grep | 1 | 20.0% |
+| Bash | 1 | 20.0% |
+| Edit | 1 | 20.0% |
 
 ## Suggestions
 
-- You re-read `/tmp/schema.sql` 2× across sessions. Consider adding its key facts to CLAUDE.md or writing a PreToolUse hook that caches it.
+- No major inefficiencies detected. Nice CLAUDE.md.
 
-_See all data: re-run with `--out full.md --top 0` to view all rows without limit._
+_See all data: re-run with --out full.md --top 0 to view all rows without limit._
 ```
 
 ## How it works
