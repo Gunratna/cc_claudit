@@ -26,6 +26,28 @@ Read-only analyzer of Claude Code session JSONL files. Parses `~/.claude/project
 - Tool info: within assistant message `content` array as objects with `type: "tool_use"`, `name`, and `input`
 - File path in Read tool: use `input["file_path"]` or `input.get("file_path")`
 
+## Claude Code Integration
+
+### Skills
+Two main skills are available:
+
+1. **analyze-waste** — Quick analysis commands
+   - `analyze-waste quick` — Last 7 days
+   - `analyze-waste full` — All sessions, unlimited rows
+   - `analyze-waste sample` — Demo on bundled data
+   - `analyze-waste month` — Last 30 days
+
+2. **waste-report** — Generate and save reports
+   - `waste-report week` — Save last week to report.md
+   - `waste-report month` — Save last month to report.md
+   - `waste-report all` — Full analysis to report.md
+
+### Hooks
+- **before-commit** — Run analysis on last week's sessions before each commit
+- **post-session** — (Disabled by default) Could analyze each session after completion
+
+Set hooks in `.claude/settings.local.json` with `enabled: true/false`.
+
 ## Out of scope (do not add)
 - LLM calls, Anthropic SDK, or any network dependency
 - Live-watching or daemon mode

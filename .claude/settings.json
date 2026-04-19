@@ -1,0 +1,85 @@
+{
+  "hooks": {
+    "before-commit": {
+      "description": "Run waste analysis before committing to detect inefficiencies",
+      "enabled": true,
+      "command": "python -m cc_waste_report.cli --last-week --out /tmp/waste-report.md && echo 'Analysis saved to /tmp/waste-report.md'"
+    },
+    "post-session": {
+      "description": "Analyze the current session after it completes",
+      "enabled": false,
+      "command": "echo 'Session analysis would be available via: cc-waste-report --last-week'"
+    }
+  },
+  "skills": {
+    "analyze-waste": {
+      "description": "Analyze Claude Code session waste patterns",
+      "commands": [
+        {
+          "name": "quick",
+          "description": "Quick analysis of last 7 days",
+          "command": "python -m cc_waste_report.cli --last-week"
+        },
+        {
+          "name": "full",
+          "description": "Full analysis of all sessions with unlimited rows",
+          "command": "python -m cc_waste_report.cli --top 0"
+        },
+        {
+          "name": "sample",
+          "description": "Run on sample data for demo",
+          "command": "python -m cc_waste_report.cli --sample"
+        },
+        {
+          "name": "month",
+          "description": "Analyze the last 30 days",
+          "command": "python -m cc_waste_report.cli --last-month"
+        }
+      ]
+    },
+    "waste-report": {
+      "description": "Generate and save a waste report to file",
+      "commands": [
+        {
+          "name": "week",
+          "description": "Save last week's analysis to report.md",
+          "command": "python -m cc_waste_report.cli --last-week --out report.md"
+        },
+        {
+          "name": "month",
+          "description": "Save last month's analysis to report.md",
+          "command": "python -m cc_waste_report.cli --last-month --out report.md"
+        },
+        {
+          "name": "all",
+          "description": "Save complete analysis to report.md",
+          "command": "python -m cc_waste_report.cli --top 0 --out report.md"
+        }
+      ]
+    }
+  },
+  "permissions": {
+    "bash": {
+      "patterns": [
+        "python -m cc_waste_report.*",
+        "cc-waste-report.*"
+      ],
+      "reason": "Run waste analysis CLI"
+    },
+    "read": {
+      "patterns": [
+        "~/.claude/projects/**/*.jsonl",
+        "./samples/**",
+        "./tests/**"
+      ],
+      "reason": "Read Claude Code session files and test data"
+    },
+    "write": {
+      "patterns": [
+        "./report.md",
+        "/tmp/waste-report.md"
+      ],
+      "reason": "Write analysis reports"
+    }
+  }
+}
