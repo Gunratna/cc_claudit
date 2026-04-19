@@ -1,0 +1,9 @@
+{"type":"user","message":{"role":"user","content":"Help me create a simple script"},"timestamp":"2026-04-19T10:00:00Z","sessionId":"sample-001","uuid":"u1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"I'll help you create a simple script. Let me first check what's in your home directory."}]},"timestamp":"2026-04-19T10:00:05Z","sessionId":"sample-001","uuid":"a1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Read","input":{"file_path":"/tmp/schema.sql"}}]},"timestamp":"2026-04-19T10:00:10Z","sessionId":"sample-001","uuid":"a2"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Grep","input":{"pattern":"CREATE TABLE","path":"."}}]},"timestamp":"2026-04-19T10:00:15Z","sessionId":"sample-001","uuid":"a3"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Bash","input":{"command":"ls -la"}}]},"timestamp":"2026-04-19T10:00:20Z","sessionId":"sample-001","uuid":"a4"}
+{"type":"user","message":{"role":"user","content":"read that file again"},"timestamp":"2026-04-19T10:01:00Z","sessionId":"sample-001","uuid":"u2"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Let me read the schema file for you."}]},"timestamp":"2026-04-19T10:01:05Z","sessionId":"sample-001","uuid":"a5"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Read","input":{"file_path":"/tmp/schema.sql"}}]},"timestamp":"2026-04-19T10:01:10Z","sessionId":"sample-001","uuid":"a6"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Edit","input":{"file_path":"script.py","old_string":"# placeholder","new_string":"#!/usr/bin/env python3\nprint('hello')"}}]},"timestamp":"2026-04-19T10:01:15Z","sessionId":"sample-001","uuid":"a7"}
